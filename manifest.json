@@ -1,6 +1,6 @@
 {
   "model": "OverOCR-JA-PP-OCRv6",
-  "version": "v1.0.0",
+  "version": "v1.0.1",
   "license": "Apache-2.0",
   "repository": "hon-lu/OverOCR-JA-PP-OCRv6",
   "ctc": {
@@ -30,6 +30,10 @@
     "dict.txt": {
       "bytes": 76327,
       "sha256": "4f0f8971ecb95e3a4d278985d6eaac154413e81fda0b4c941db17389580e9e9b"
+    },
+    "config.json": {
+      "bytes": 539,
+      "sha256": "8320788beb5023e4c0269dc3c49f794f6ccd29d571cc8581595e73ccb8d6cb33"
     }
   }
 }

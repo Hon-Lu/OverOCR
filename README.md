@@ -2,11 +2,11 @@
 
 Lightweight, offline OCR for on-screen text. The first model, **OverOCR-JA-PP-OCRv6**, reads one line of horizontal Japanese at a time. It targets small dialogue, thin UI lettering and low-resolution game text.
 
-[Download v1.0.0 (ZIP)](https://github.com/Hon-Lu/OverOCR/releases/download/v1.0.0/OverOCR-JA-PP-OCRv6-v1.0.0.zip) · [Hugging Face](https://huggingface.co/hon-lu/OverOCR-JA-PP-OCRv6) · [Checksums](SHA256SUMS) · [Integration guide](docs/INFERENCE.md)
+[Download v1.0.1 (ZIP)](https://github.com/Hon-Lu/OverOCR/releases/download/v1.0.1/OverOCR-JA-PP-OCRv6-v1.0.1.zip) · [Hugging Face](https://huggingface.co/hon-lu/OverOCR-JA-PP-OCRv6) · [Checksums](SHA256SUMS) · [Integration guide](docs/INFERENCE.md)
 
 ## Try it on CPU
 
-Extract the [release ZIP](https://github.com/Hon-Lu/OverOCR/releases/download/v1.0.0/OverOCR-JA-PP-OCRv6-v1.0.0.zip) and open a terminal in the extracted folder. The archive includes the models, the dictionary and these examples. Use Python 3.11 in a fresh environment.
+Extract the [release ZIP](https://github.com/Hon-Lu/OverOCR/releases/download/v1.0.1/OverOCR-JA-PP-OCRv6-v1.0.1.zip) and open a terminal in the extracted folder. The archive includes the models, configuration, dictionary and examples. Use Python 3.11 in a fresh environment.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -36,12 +36,13 @@ print(text)
 
 | File | Size | When to use it |
 | --- | ---: | --- |
+| [`config.json`](config.json) | 539 B | Local file names, preprocessing, CTC mapping and version information. |
 | `rec.onnx` | 21.34 MB | Start here for CPU. Variable width, full CTC probabilities. |
 | `dict.txt` | 76 KB | Required for both recognizer graphs. |
 | `rec-640.onnx` | 21.30 MB | Optional fixed-width export for Windows DirectML. Uses the same learned recognizer. |
 | `pixel-det.onnx` | 0.51 MB | Optional row finder trained separately for small pixel panels at native resolution. |
 
-A CPU application with its own line crops needs only `rec.onnx` and `dict.txt` for inference. Keep the [license](LICENSE) and [notices](NOTICE) when redistributing. The reference code uses ONNX Runtime, NumPy and Pillow. It runs offline after setup.
+For a CPU reader with pre-cropped lines, download `config.json`, `rec.onnx` and `dict.txt` together. Keep the [license](LICENSE) and [notices](NOTICE) when redistributing. The reference code uses ONNX Runtime, NumPy and Pillow. It runs offline after setup.
 
 ### Windows DirectML
 
@@ -69,11 +70,19 @@ Released under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) and [model provenance
 
 ## Using a Git checkout
 
-The GitHub source tree contains reference code, documentation, sample images and the versioned [file manifest](manifest.json). Get the four model files from the [matching Hugging Face tag](https://huggingface.co/hon-lu/OverOCR-JA-PP-OCRv6/tree/v1.0.0). From the v1.0.0 checkout, with the CPU requirements installed, run
+The GitHub source tree contains reference code, documentation, sample images and the versioned [file manifest](manifest.json). Get the configuration and four inference files from the [matching Hugging Face tag](https://huggingface.co/hon-lu/OverOCR-JA-PP-OCRv6/tree/v1.0.1). From the v1.0.1 checkout, with the CPU requirements installed, run
 
 ```sh
 python -m pip install huggingface_hub
-hf download hon-lu/OverOCR-JA-PP-OCRv6 rec.onnx rec-640.onnx pixel-det.onnx dict.txt --revision v1.0.0 --local-dir models
+hf download hon-lu/OverOCR-JA-PP-OCRv6 config.json rec.onnx rec-640.onnx pixel-det.onnx dict.txt --revision v1.0.1 --local-dir models
 python verify.py --models models
 python overocr.py examples/line.png --models models
 ```
+
+For single-line CPU recognition, use this smaller download with the same checkout and `--models models`. The full verification suite needs all five files.
+
+```sh
+hf download hon-lu/OverOCR-JA-PP-OCRv6 config.json rec.onnx dict.txt --revision v1.0.1 --local-dir models
+```
+
+Hugging Face [counts requests for `config.json`](https://huggingface.co/docs/hub/models-download-stats). Both Hub commands include this file. Downloading only the ONNX files bypasses that counter. GitHub tracks its own release downloads separately. The reader loads its configuration locally without contacting the Hub during inference.

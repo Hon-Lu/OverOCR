@@ -2,6 +2,12 @@
 
 Start with a tightly cropped, opaque, horizontal line. Keep all glyphs and a small border. Composite transparent overlays against their intended background before recognition. The [Python example](../overocr.py) demonstrates preprocessing and greedy decoding.
 
+## Loading the configuration
+
+The v1.0.1 reader loads [config.json](../config.json) once when you construct a `Reader`. Place it alongside `rec.onnx` and `dict.txt` in the local model directory. `files` names the graphs and dictionary, `recognition` defines the input layout and normalization, and `ctc` describes the class mapping. `version` identifies the package. `weights_version` identifies the original v1.0.0 ONNX exports.
+
+For existing v1.0.0 weight directories without a configuration, the reader uses the copy of `config.json` alongside `overocr.py`. An existing configuration that fails validation raises an error. The full v1.0.1 verification command checks the downloaded configuration and all four inference files against the release manifest.
+
 ## Dynamic recognizer
 
 | Name | Type and shape | Meaning |
@@ -47,4 +53,4 @@ Use `pixel-det.onnx` on a small panel at its **native pixel scale**. If the pane
 
 ## Validation
 
-Run `python verify.py` for CPU or `python verify.py --dml` for DirectML. Use `--models DIRECTORY` when weights are stored separately. The test verifies published file hashes, CTC repeated characters and spaces, two generated examples, seven logical widths and the 641-pixel fallback. The model description and [manifest](../manifest.json) identify the exact v1.0.0 export.
+Run `python verify.py` for CPU or `python verify.py --dml` for DirectML. Use `--models DIRECTORY` when weights are stored separately. The test verifies published file hashes, CTC repeated characters and spaces, two generated examples, seven logical widths and the 641-pixel fallback. The [v1.0.1 manifest](../manifest.json) covers the configuration and the unchanged v1.0.0 exports.

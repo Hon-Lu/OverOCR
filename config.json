@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "model": "OverOCR-JA-PP-OCRv6",
+  "version": "v1.0.1",
+  "weights_version": "v1.0.0",
+  "architecture": "PP-OCRv6 small CTC",
+  "files": {
+    "recognizer": "rec.onnx",
+    "fixed_recognizer": "rec-640.onnx",
+    "dictionary": "dict.txt",
+    "pixel_detector": "pixel-det.onnx"
+  },
+  "recognition": {
+    "height": 48,
+    "fixed_width": 640,
+    "channel_order": "BGR",
+    "mean": 127.5,
+    "std": 127.5
+  },
+  "ctc": {
+    "classes": 19055,
+    "blank": 0,
+    "space": 19054
+  }
+}

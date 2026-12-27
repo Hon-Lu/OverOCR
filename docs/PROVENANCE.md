@@ -41,4 +41,6 @@ The synthetic rendering pipeline used BIZ UDGothic, BIZ UDMincho, M PLUS 1p, Zen
 
 ## Integrity
 
+The v1.0.1 package adds the [reader configuration](../config.json) and updates the reference code. The v1.0.0 ONNX files, dictionary and evaluation results remain unchanged.
+
 [manifest.json](../manifest.json) records SHA-256 digests for the published files, the pre-metadata ONNX files and the serialized ONNX graphs. Each ONNX carries its attribution or creation notice in the model description. The serialized graph, including the parameter tensors, was compared byte-for-byte before and after adding these notices. Use the published file hashes for download verification.

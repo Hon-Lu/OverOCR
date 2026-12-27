@@ -1,5 +1,8 @@
 """Read one horizontal Japanese line with the OverOCR v1 ONNX files."""
 import argparse
+import json
+import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +28,27 @@ def open_session(path, provider=CPU):
     return session
 
 
+def load_config(models):
+    path = models / "config.json"
+    if not path.exists():
+        # Support the original v1.0.0 weight-only folders with this reader's config.
+        path = HERE / "config.json"
+    config = json.loads(path.read_text(encoding="utf-8"))
+    if config["schema_version"] != 1 or config["model"] != "OverOCR-JA-PP-OCRv6":
+        raise ValueError("Unsupported OverOCR model or configuration version")
+    rec = config["recognition"]
+    if (rec["height"], rec["fixed_width"], rec["channel_order"]) != (48, 640, "BGR"):
+        raise ValueError("Unexpected input layout for the v1 graphs")
+    if not math.isfinite(rec["mean"]) or not math.isfinite(rec["std"]) or rec["std"] <= 0:
+        raise ValueError("Invalid normalization parameters")
+    if config["ctc"] != {"classes": 19055, "blank": 0, "space": 19054}:
+        raise ValueError("Unexpected CTC mapping for the v1 graphs")
+    for name in config["files"].values():
+        if not re.fullmatch(r"[A-Za-z0-9_-]+\.(?:onnx|txt)", name):
+            raise ValueError("Expected a local model filename")
+    return config
+
+
 def read_alphabet(path):
     symbols = path.read_text(encoding="utf-8").splitlines()
     if len(symbols) != 19053:
@@ -43,13 +67,13 @@ def decode(ids, alphabet):
     return "".join(text)
 
 
-def prepare_line(image):
-    width = max(8, (48 * image.width) // image.height)
+def prepare_line(image, *, height=48, mean=127.5, std=127.5):
+    width = max(8, (height * image.width) // image.height)
     if width > 4096:
         raise ValueError("Split this long line into shorter crops before inference.")
-    line = image.convert("RGB").resize((width, 48), Image.Resampling.BILINEAR)
+    line = image.convert("RGB").resize((width, height), Image.Resampling.BILINEAR)
     bgr = np.asarray(line, dtype=np.float32)[:, :, ::-1]
-    chw = (bgr.transpose(2, 0, 1) - 127.5) / 127.5
+    chw = (bgr.transpose(2, 0, 1) - mean) / std
     return np.ascontiguousarray(chw[None])
 
 
@@ -72,7 +96,10 @@ class Reader:
 
     def __init__(self, models=HERE, device="cpu"):
         self.models = Path(models)
-        self.alphabet = read_alphabet(self.models / "dict.txt")
+        config = load_config(self.models)
+        self.files = config["files"]
+        self.recognition = config["recognition"]
+        self.alphabet = read_alphabet(self.models / self.files["dictionary"])
         if device not in ("cpu", "dml", "cpu-640"):
             raise ValueError("Unknown device")
         self.device = device
@@ -81,32 +108,33 @@ class Reader:
 
     def read(self, image):
         """Return (raw text, selected graph and primary session provider)."""
-        x = prepare_line(image)
+        rec = self.recognition
+        x = prepare_line(image, height=rec["height"], mean=rec["mean"], std=rec["std"])
         width = x.shape[-1]
-        if self.device == "cpu" or width > 640:
+        if self.device == "cpu" or width > rec["fixed_width"]:
+            graph = self.files["recognizer"]
             if self.dynamic is None:
-                self.dynamic = open_session(self.models / "rec.onnx")
+                self.dynamic = open_session(self.models / graph)
             scores, = self.dynamic.run(None, {"x": x})
             ids = scores[0].argmax(axis=-1)
             session = self.dynamic
-            graph = "rec.onnx"
         else:
+            graph = self.files["fixed_recognizer"]
             if self.fixed is None:
                 provider = DML if self.device == "dml" else CPU
-                self.fixed = open_session(self.models / "rec-640.onnx", provider)
+                self.fixed = open_session(self.models / graph, provider)
             masks, steps = masks_for(width)
-            padded = np.pad(x, ((0, 0), (0, 0), (0, 0), (0, 640 - width)))
+            padded = np.pad(x, ((0, 0), (0, 0), (0, 0), (0, rec["fixed_width"] - width)))
             top, = self.fixed.run(None, {"x": padded, "masks": masks})
             ids = top[0, :steps, 1].astype(np.int64)
             session = self.fixed
-            graph = "rec-640.onnx"
         return decode(ids, self.alphabet), f"{graph} / {session.get_providers()[0]}"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path, help="a tightly cropped line or a native pixel panel")
-    parser.add_argument("--models", type=Path, default=HERE, help="directory with ONNX and dict.txt")
+    parser.add_argument("--models", type=Path, default=HERE, help="directory with config.json, ONNX files and dictionary")
     parser.add_argument("--device", choices=("cpu", "dml", "cpu-640"), default="cpu")
     parser.add_argument("--pixel", action="store_true", help="find rows in a 1x pixel panel first")
     args = parser.parse_args()
@@ -115,7 +143,7 @@ def main():
     reader = Reader(args.models, args.device)
     if args.pixel:
         from pixel_rows import find_rows
-        detector = open_session(args.models / "pixel-det.onnx")
+        detector = open_session(args.models / reader.files["pixel_detector"])
         boxes = find_rows(detector, image)
         if not boxes:
             parser.exit(1, "No pixel rows detected.\n")
