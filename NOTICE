@@ -1,0 +1,27 @@
+OverOCR-JA-PP-OCRv6 v1.0.0
+Copyright 2026 Hon-Lu
+Distributed under the Apache License, Version 2.0. See LICENSE.
+
+The recognizers rec.onnx and rec-640.onnx were modified by Hon-Lu.
+Both include adapted weights derived from these Apache-2.0 releases
+by the PaddleOCR team and Kellenok, respectively.
+
+PaddlePaddle/PP-OCRv6_small_rec_onnx
+https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/tree/b8f84f0b80c529de40b4fbb3544b84fa7233a513
+
+Kellenok/PP-OCRv6_manga
+https://huggingface.co/Kellenok/PP-OCRv6_manga/tree/d65838996a00ef6b1c73ca3a700d7a8c5fbbef8a
+
+Changes include class alignment, synthetic text fine-tuning and parameter
+merging. The fixed-width graph also adds boundary masks and top-1 output.
+dict.txt is Kellenok's ppocrv6_dict.txt with its original content.
+
+The upstream PP-OCRv6_manga model used the Manga109-s dataset.
+https://huggingface.co/datasets/hal-utokyo/Manga109-s
+Kellenok also reports synthetic and web-collected training material.
+No third-party dataset or font file is distributed with OverOCR.
+
+pixel-det.onnx was trained from scratch by Hon-Lu on synthetic scenes.
+Example text images were rendered with BIZ UDGothic by the BIZ UDGothic
+Project Authors. See docs/PROVENANCE.md for sources and limitations.
+OverOCR is an independent project. No upstream endorsement is implied.

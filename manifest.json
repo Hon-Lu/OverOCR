@@ -1,0 +1,35 @@
+{
+  "model": "OverOCR-JA-PP-OCRv6",
+  "version": "v1.0.0",
+  "license": "Apache-2.0",
+  "repository": "hon-lu/OverOCR-JA-PP-OCRv6",
+  "ctc": {
+    "classes": 19055,
+    "blank": 0,
+    "space": 19054
+  },
+  "files": {
+    "rec.onnx": {
+      "bytes": 21335312,
+      "sha256": "20db6454ef6d89638cf0f8bf581469544e61a0ea9853714b596a88983d217427",
+      "graph_sha256": "de4990eed2cf3d0e05571f94b9fd148317a25c1b316959056af38234db062eec",
+      "pre_metadata_sha256": "84b890ed366d32188e17e675db5bef7ef36f330ea35c955233e1311701091018"
+    },
+    "rec-640.onnx": {
+      "bytes": 21303324,
+      "sha256": "6584af1f53663c732cd62bc9c4fa66a9566216e615dc9b42afd316df920f75ac",
+      "graph_sha256": "34ebb2744f8ed2f72090857ab6ceed0cd1f703539f202e584f6e943f38c6ab03",
+      "pre_metadata_sha256": "9bcb8c315a5e9b41e1fc245fe2c05fee67ddee82b9ae2b9bd0a4a53fae76e540"
+    },
+    "pixel-det.onnx": {
+      "bytes": 506316,
+      "sha256": "814691f4fd8df6ecf973396767a5c7b101c856098bff1318f08de15d426fb026",
+      "graph_sha256": "ac82f0d28cf7469ff8ea15a872ba843e69cd6ba1cb72064d75ad20af8d29047d",
+      "pre_metadata_sha256": "ebdebe767f014040fa5e852b5dd8e00bcff63fe794be6e191ea5d2dcae334c03"
+    },
+    "dict.txt": {
+      "bytes": 76327,
+      "sha256": "4f0f8971ecb95e3a4d278985d6eaac154413e81fda0b4c941db17389580e9e9b"
+    }
+  }
+}

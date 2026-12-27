@@ -1,0 +1,9 @@
+__pycache__/
+.venv*/
+.cache/
+models/
+*.onnx
+*.onnx.data
+/dict.txt
+*.zip
+*.zip.sha256

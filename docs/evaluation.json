@@ -1,0 +1,307 @@
+{
+  "model": "OverOCR-JA-PP-OCRv6",
+  "version": "v1.0.0",
+  "description": "Internal paired evaluation, see EVALUATION.md. Last row totals the preceding batches.",
+  "batches": [
+    {
+      "batch": "delicate",
+      "lines": 452,
+      "characters": 4624,
+      "images": 58,
+      "baseline": {
+        "correct": 340,
+        "edits": 147,
+        "misses": 0
+      },
+      "reader": {
+        "correct": 391,
+        "edits": 75,
+        "misses": 1,
+        "fixed": 66,
+        "regressed": 15
+      },
+      "prototype": {
+        "correct": 392,
+        "edits": 80,
+        "misses": 1,
+        "fixed": 67,
+        "regressed": 15
+      }
+    },
+    {
+      "batch": "arcade",
+      "lines": 258,
+      "characters": 2976,
+      "images": 49,
+      "baseline": {
+        "correct": 162,
+        "edits": 308,
+        "misses": 5
+      },
+      "reader": {
+        "correct": 185,
+        "edits": 214,
+        "misses": 5,
+        "fixed": 30,
+        "regressed": 7
+      },
+      "prototype": {
+        "correct": 192,
+        "edits": 154,
+        "misses": 3,
+        "fixed": 37,
+        "regressed": 7
+      }
+    },
+    {
+      "batch": "nativehold",
+      "lines": 153,
+      "characters": 1277,
+      "images": 40,
+      "baseline": {
+        "correct": 77,
+        "edits": 230,
+        "misses": 33
+      },
+      "reader": {
+        "correct": 95,
+        "edits": 169,
+        "misses": 27,
+        "fixed": 22,
+        "regressed": 4
+      },
+      "prototype": {
+        "correct": 101,
+        "edits": 112,
+        "misses": 17,
+        "fixed": 32,
+        "regressed": 8
+      }
+    },
+    {
+      "batch": "validation",
+      "lines": 535,
+      "characters": 4728,
+      "images": 100,
+      "baseline": {
+        "correct": 388,
+        "edits": 303,
+        "misses": 17
+      },
+      "reader": {
+        "correct": 438,
+        "edits": 214,
+        "misses": 18,
+        "fixed": 56,
+        "regressed": 6
+      },
+      "prototype": {
+        "correct": 437,
+        "edits": 216,
+        "misses": 18,
+        "fixed": 55,
+        "regressed": 6
+      }
+    },
+    {
+      "batch": "dialogue",
+      "lines": 102,
+      "characters": 1496,
+      "images": 102,
+      "baseline": {
+        "correct": 85,
+        "edits": 25,
+        "misses": 1
+      },
+      "reader": {
+        "correct": 94,
+        "edits": 8,
+        "misses": 0,
+        "fixed": 10,
+        "regressed": 1
+      },
+      "prototype": {
+        "correct": 95,
+        "edits": 7,
+        "misses": 0,
+        "fixed": 10,
+        "regressed": 0
+      }
+    },
+    {
+      "batch": "tinygrid",
+      "lines": 389,
+      "characters": 3230,
+      "images": 110,
+      "baseline": {
+        "correct": 172,
+        "edits": 827,
+        "misses": 61
+      },
+      "reader": {
+        "correct": 239,
+        "edits": 553,
+        "misses": 41,
+        "fixed": 74,
+        "regressed": 7
+      },
+      "prototype": {
+        "correct": 257,
+        "edits": 393,
+        "misses": 23,
+        "fixed": 92,
+        "regressed": 7
+      }
+    },
+    {
+      "batch": "lastpixel",
+      "lines": 368,
+      "characters": 3628,
+      "images": 110,
+      "baseline": {
+        "correct": 218,
+        "edits": 455,
+        "misses": 44
+      },
+      "reader": {
+        "correct": 257,
+        "edits": 330,
+        "misses": 36,
+        "fixed": 45,
+        "regressed": 6
+      },
+      "prototype": {
+        "correct": 279,
+        "edits": 225,
+        "misses": 27,
+        "fixed": 71,
+        "regressed": 10
+      }
+    },
+    {
+      "batch": "lastsoft",
+      "lines": 413,
+      "characters": 3517,
+      "images": 99,
+      "baseline": {
+        "correct": 315,
+        "edits": 253,
+        "misses": 21
+      },
+      "reader": {
+        "correct": 337,
+        "edits": 217,
+        "misses": 18,
+        "fixed": 31,
+        "regressed": 9
+      },
+      "prototype": {
+        "correct": 337,
+        "edits": 223,
+        "misses": 16,
+        "fixed": 32,
+        "regressed": 10
+      }
+    },
+    {
+      "batch": "paragraph",
+      "lines": 418,
+      "characters": 5657,
+      "images": 84,
+      "baseline": {
+        "correct": 288,
+        "edits": 468,
+        "misses": 19
+      },
+      "reader": {
+        "correct": 317,
+        "edits": 408,
+        "misses": 18,
+        "fixed": 40,
+        "regressed": 11
+      },
+      "prototype": {
+        "correct": 328,
+        "edits": 376,
+        "misses": 16,
+        "fixed": 48,
+        "regressed": 8
+      }
+    },
+    {
+      "batch": "palette",
+      "lines": 330,
+      "characters": 2038,
+      "images": 80,
+      "baseline": {
+        "correct": 212,
+        "edits": 333,
+        "misses": 38
+      },
+      "reader": {
+        "correct": 248,
+        "edits": 271,
+        "misses": 34,
+        "fixed": 42,
+        "regressed": 6
+      },
+      "prototype": {
+        "correct": 256,
+        "edits": 209,
+        "misses": 26,
+        "fixed": 52,
+        "regressed": 8
+      }
+    },
+    {
+      "batch": "mosaic",
+      "lines": 496,
+      "characters": 4236,
+      "images": 135,
+      "baseline": {
+        "correct": 369,
+        "edits": 234,
+        "misses": 12
+      },
+      "reader": {
+        "correct": 413,
+        "edits": 139,
+        "misses": 9,
+        "fixed": 51,
+        "regressed": 7
+      },
+      "prototype": {
+        "correct": 414,
+        "edits": 134,
+        "misses": 7,
+        "fixed": 58,
+        "regressed": 13
+      }
+    },
+    {
+      "batch": "all",
+      "lines": 3914,
+      "characters": 37407,
+      "images": 967,
+      "baseline": {
+        "correct": 2626,
+        "edits": 3583,
+        "misses": 251
+      },
+      "reader": {
+        "correct": 3014,
+        "edits": 2598,
+        "misses": 207,
+        "fixed": 467,
+        "regressed": 79
+      },
+      "prototype": {
+        "correct": 3088,
+        "edits": 2129,
+        "misses": 154,
+        "fixed": 554,
+        "regressed": 92
+      }
+    }
+  ]
+}
